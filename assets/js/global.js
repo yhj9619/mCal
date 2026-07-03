@@ -13,6 +13,7 @@ var vItemMesoVal;
 var vJuHeunPrice;
 var vSaleMeso, vDajoPrice, vMemberCnt; // Bunbae calculator
 var vBuyMesoPrice, vBuyMesoAmt, vBuyMesoWon; // SaleProfit calculator
+var vChalMeso; // 챌섭메소수입 calculator
 
 // 페이지 로드 시 실행
 $(document).ready(function() {
@@ -232,6 +233,10 @@ function dataLoad(){
     if ($('#buyMesoPrice').length > 0) $('#buyMesoPrice').val(getLocal('buyMesoPrice'));
     if ($('#buyMesoAmt').length > 0) $('#buyMesoAmt').val(getLocal('buyMesoAmt'));
     if ($('#buyMesoWon').length > 0) $('#buyMesoWon').val(getLocal('buyMesoWon'));
+    if ($('#genMeso').length > 0) $('#genMeso').val(getLocal('genMeso'));
+    if ($('#genMepo').length > 0) $('#genMepo').val(getLocal('genMepo'));
+    if ($('#rudiMeso').length > 0) $('#rudiMeso').val(getLocal('rudiMeso'));
+    if ($('#rudiMepo').length > 0) $('#rudiMepo').val(getLocal('rudiMepo'));
 }
 
 // 데이터 저장
@@ -258,6 +263,10 @@ function saveData() {
     if ($("#buyMesoPrice").length > 0) localStorage.setItem('buyMesoPrice', $("#buyMesoPrice").val());
     if ($("#buyMesoAmt").length > 0) localStorage.setItem('buyMesoAmt', $("#buyMesoAmt").val());
     if ($("#buyMesoWon").length > 0) localStorage.setItem('buyMesoWon', $("#buyMesoWon").val());
+    if ($("#genMeso").length > 0) localStorage.setItem('genMeso', $("#genMeso").val());
+    if ($("#genMepo").length > 0) localStorage.setItem('genMepo', $("#genMepo").val());
+    if ($("#rudiMeso").length > 0) localStorage.setItem('rudiMeso', $("#rudiMeso").val());
+    if ($("#rudiMepo").length > 0) localStorage.setItem('rudiMepo', $("#rudiMepo").val());
 }
 
 // 유틸리티: 숫자 콤마
