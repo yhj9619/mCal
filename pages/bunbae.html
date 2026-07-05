@@ -12,16 +12,12 @@ stylesheets:
     <div class="container">
         <!-- 헤더 영역: 사이드바 영향을 주지 않도록 표준 구조 사용 -->
         <header class="local-header">
-            <h2 class="accordion-header" style="cursor: pointer; display: inline-block;">보상분배계산기 <span class="accordion-icon fa fa-chevron-down"></span></h2>
+            <h2 style="display: inline-block;">보상분배계산기</h2>
             
             <!-- 아이콘 그룹 -->
             <div class="capture-hide local-icon-group">
                 <img src="{{ site.baseurl }}/images/share.png" alt="이미지 공유" onclick="shareAsImage('#captureArea', '메산기_분배결과', '보상분배 계산결과')" title="이미지 파일 공유/복사">
                 <img src="{{ site.baseurl }}/images/copy.png" alt="텍스트 복사" onclick="copyResultText()" title="텍스트 복사">
-            </div>
-
-            <div class="accordion-content" style="display: none; text-align: left; margin-top: 10px; border: 1px solid #ddd; padding: 1em; border-radius: 8px;">
-                <p style="margin-bottom: 0;">메이플스토리 파티 플레이 후 얻은 보상을 공정하게 분배하세요. 균등 및 차등 분배를 지원합니다.</p>
             </div>
         </header>
 
@@ -46,7 +42,6 @@ stylesheets:
             @media screen and (max-width: 736px) {
                 .local-header { display: flex; flex-direction: column; align-items: center; gap: 10px; }
                 .local-icon-group { position: static; transform: none; order: 2; }
-                .accordion-header { order: 1; }
             }
         </style>
 
@@ -118,8 +113,15 @@ stylesheets:
             <div class="capture-watermark">메산기 | mesangi.com</div>
         </div>
 
+        <!-- 바나나 후원 섹션 -->
+        {% include sponsor.html %}
+
         <!-- SEO 및 콘텐츠 보강을 위한 상세 가이드 섹션 -->
-        <div style="text-align: left; margin-top: 3em; padding: 2em; background: #fdfdfd; border: 1px solid #eee; border-radius: 12px; line-height: 1.8;">
+        <div style="text-align: left; margin-top: 3em; padding: 2em; background: var(--guide-bg, #fdfdfd); border: 1px solid var(--guide-border, #eee); border-radius: 12px; line-height: 1.8;">
+            <style>
+                :root { --guide-bg: #fdfdfd; --guide-border: #eee; }
+                body.dark-mode { --guide-bg: #252525; --guide-border: #333; }
+            </style>
             <h3 style="color: #333; border-bottom: 2px solid #f5a623; padding-bottom: 0.5em; margin-bottom: 1em;">사용 순서 및 방법</h3>
             <ol style="margin-bottom: 2em; padding-left: 1.5em; color: #555;">
                 <li>정산할 아이템의 <strong>총 판매 금액</strong>과 현재 <strong>에르다 조각</strong>(또는 재획비) 가격을 입력해 주세요.</li>

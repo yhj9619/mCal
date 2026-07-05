@@ -390,50 +390,57 @@ const modal = document.getElementById("qrModal");
 const closeBtn = document.querySelector(".close");
 const closeModalBtn = document.getElementById("closeModalBtn");
 
+const qrBox = document.getElementById("qrBox");
+const payBtn = document.getElementById("payBtn");
+
 function isMobile() {
     return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
 }
 
-sponsorBtn.addEventListener("click", function(e) {
-    e.preventDefault();
-
+// 모바일/PC에 따라 QR 또는 버튼 표시
+if (qrBox && payBtn) {
     if (isMobile()) {
-        window.open(
-            "https://qr.kakaopay.com/Ej8QVutZM1ef06588",
-            "_blank"
-        );
+        qrBox.style.display = "none";   // 모바일은 QR 숨김
     } else {
-        modal.style.display = "block";
+        payBtn.style.display = "none";  // PC는 버튼 숨김
     }
-});
-
-closeBtn.onclick = function() {
-    modal.style.display = "none";
 }
 
-window.onclick = function(e) {
-    if (e.target === modal) {
+// 후원 버튼 및 모달 기능
+if (sponsorBtn && modal && closeBtn && closeModalBtn) {
+
+    sponsorBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        if (isMobile()) {
+            window.open(
+                "https://qr.kakaopay.com/Ej8QVutZM1ef06588",
+                "_blank"
+            );
+        } else {
+            modal.style.display = "block";
+        }
+    });
+
+    function closeModal() {
         modal.style.display = "none";
     }
+
+    // 닫기 버튼
+    closeBtn.addEventListener("click", closeModal);
+    closeModalBtn.addEventListener("click", closeModal);
+
+    // 모달 바깥 클릭
+    window.addEventListener("click", function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // ESC 키
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && modal.style.display === "block") {
+            closeModal();
+        }
+    });
 }
-
-function closeModal() {
-    modal.style.display = "none";
-}
-
-closeBtn.addEventListener("click", closeModal);
-closeModalBtn.addEventListener("click", closeModal);
-
-// 모달 바깥 클릭
-window.addEventListener("click", function(e) {
-    if (e.target === modal) {
-        closeModal();
-    }
-});
-
-// ESC 키
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape" && modal.style.display === "block") {
-        closeModal();
-    }
-});

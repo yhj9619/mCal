@@ -19,17 +19,34 @@
     <div style="font-size: 2.8em; margin-bottom: 8px;">🍌</div>
     <h3 style="margin-bottom: 8px; font-weight: bold; color: var(--sponsor-text); border: none; padding: 0; font-size: 1.3em;">개발자에게 바나나 한 개 선물하기</h3>
     <p style="font-size: 0.9em; line-height: 1.6; margin-bottom: 20px; color: var(--sponsor-subtext); word-break: keep-all;">
-        메산기가 도움이 되셨나요? 커피는 너무 비싸니<br>
-        메숭이 개발자에게 <strong>바나나 한 개</strong>로 응원해 주세요.<br>
-        보내주신 후원은 소중한 바나나(와 서버 유지비)가 됩니다.
+        메산기가 도움이 되셨나요?<br>
+        메산기 개발자에게 <strong>바나나 한 개</strong>로 응원해 주세요.<br>
+        보내주신 후원은 소중한 서버 유지비가 됩니다.
     </p>
     <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
-        <div style="background: white; padding: 10px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
-            <img src="{{ site.baseurl }}/images/kakaoQR.png" alt="카카오페이 QR" style="width: 140px; height: 140px; display: block; object-fit: contain;">
+
+        <div id="qrBox"
+            style="background: white; padding: 10px; border-radius: 10px;
+            display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+
+            <img src="{{ site.baseurl }}/images/kakaoQR.png"
+                alt="카카오페이 QR"
+                style="width:140px;height:140px;display:block;object-fit:contain;">
+
         </div>
-        <a href="https://qr.kakaopay.com/Ej8QVutZM1ef06588" target="_blank" class="sponsor-action-btn" style="display: inline-flex; align-items: center; gap: 8px; background: #fee500; color: #191919; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95em; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s;">
-            <span>카카오페이로 990원 후원하기</span>
-            <span class="fa fa-external-link-alt" style="font-size: 0.85em;"></span>
+
+        <a id="payBtn"
+        href="https://qr.kakaopay.com/Ej8QVutZM1ef06588"
+        target="_blank"
+        class="sponsor-action-btn"
+        style="display:inline-flex;align-items:center;gap:8px;background:#fee500;
+        color:#191919;padding:10px 22px;border-radius:8px;text-decoration:none;
+        font-weight:bold;font-size:0.95em;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
+
+            <span>카카오페이로 후원하기</span>
+            <span class="fa fa-external-link-alt"></span>
+
         </a>
+
     </div>
 </div>
