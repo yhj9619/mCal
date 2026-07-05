@@ -584,3 +584,53 @@ body.dark-mode .tooltip-text2 {
         padding-left: 0;
     }
   }
+
+ .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.6);
+}
+
+.modal-content {
+    position: relative;
+    margin: 5% auto;
+    width: 320px;
+    max-width: 90%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal img {
+    display: block;
+    width: 100%;
+    max-width: 280px;   /* 원하는 크기 */
+    height: auto;
+    margin: 0 auto;
+}
+
+.close-btn{
+    width:100%;
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background:#fee500;
+    color:#191919;
+    font-weight:bold;
+    cursor:pointer;
+}

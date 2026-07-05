@@ -375,3 +375,56 @@ function shareAsImage(areaId = "#captureArea", filename = "메산기_결과", ti
         }, 'image/png');
     });
 }
+
+const sponsorBtn = document.getElementById("sponsorBtn");
+const modal = document.getElementById("qrModal");
+const closeBtn = document.querySelector(".close");
+const closeModalBtn = document.getElementById("closeModalBtn");
+
+function isMobile() {
+    return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+}
+
+sponsorBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    if (isMobile()) {
+        window.open(
+            "https://qr.kakaopay.com/Ej8QVutZM1ef06588",
+            "_blank"
+        );
+    } else {
+        modal.style.display = "block";
+    }
+});
+
+closeBtn.onclick = function() {
+    modal.style.display = "none";
+}
+
+window.onclick = function(e) {
+    if (e.target === modal) {
+        modal.style.display = "none";
+    }
+}
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+closeBtn.addEventListener("click", closeModal);
+closeModalBtn.addEventListener("click", closeModal);
+
+// 모달 바깥 클릭
+window.addEventListener("click", function(e) {
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+
+// ESC 키
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && modal.style.display === "block") {
+        closeModal();
+    }
+});

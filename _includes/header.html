@@ -86,12 +86,36 @@
     <div class="bottom">
 
         <!-- 다크모드 토글 -->
-        <div class="theme-toggle-container" style="text-align: center; margin-bottom: 1.5em; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <div class="theme-toggle-container" style="text-align: center; margin-bottom: 1.2em; display: flex; align-items: center; justify-content: center; gap: 10px;">
             <span id="sun-icon" class="icon solid fa-sun" style="font-size: 1.2em; transition: 0.3s;"></span>
             <div class="toggle-switch" onclick="toggleDarkMode()" style="width: 40px; height: 20px; background: #444; border-radius: 20px; position: relative; cursor: pointer;">
                 <div id="toggle-circle" style="width: 16px; height: 16px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: 0.3s;"></div>
             </div>
             <span id="moon-icon" class="icon solid fa-moon" style="font-size: 1.2em; transition: 0.3s;"></span>
+        </div>
+
+        <!-- 바나나 후원 버튼 -->
+        <div class="sponsor-sidebar-container" style="text-align: center; margin-bottom: 1.5em; padding: 0 15px;">
+            <a href="#" id="sponsorBtn" class="sponsor-sidebar-btn"
+            style="display:flex; align-items:center; justify-content:center; gap:8px;
+            background:#fee500; color:#191919; padding:10px 12px; border-radius:8px;
+            text-decoration:none; font-weight:bold; font-size:0.85em;
+            box-shadow:0 4px 6px rgba(0,0,0,0.1);">
+                <span style="font-size:1.2em;">🍌</span>
+                <span>개발자에게 바나나 한 개 후원</span>
+            </a>
+        </div>
+
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+
+                <img src="https://mesangi.com/images/kakaoQR.png" alt="카카오페이 QR">
+
+                <button id="closeModalBtn" class="close-btn">
+                    닫기
+                </button>
+            </div>
         </div>
 
         <!-- Social Icons -->
