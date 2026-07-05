@@ -1,0 +1,207 @@
+---
+layout: default
+title: "메이플 챌린저스 서버 메소 수입 계산기 | 챌섭 직접구매 vs 라운지 수입 손익분기"
+description: "일반섭·루디섭의 메소·메포 가격을 입력하면 일반/루디 챌섭으로의 4가지 수입 조합별 손익분기 시세를 계산합니다. 챌섭 메소가 얼마부터 수입이 이득인지 즉시 확인하세요."
+scripts:
+  - pages/chalMeso.js
+---
+
+<section id="chalMeso" class="two">
+    <div class="container">
+        <!-- 이 페이지의 결론 컬럼은 문장이라, mTable의 모바일 가로스크롤(1400px, nowrap) 레이아웃 대신 전체폭 줄바꿈으로 표시 -->
+        <style>
+            #chalMeso .mTable td,
+            #chalMeso .mTable tbody th { white-space: normal; }
+
+            @media screen and (max-width: 961px) {
+                #chalMeso .flip-scroll { display: block; overflow-x: hidden; }
+                #chalMeso .mTable { width: 100%; display: block; }
+                #chalMeso .mTable tbody { display: block; }
+                #chalMeso .mTable tr { display: block; }
+                #chalMeso .mTable td {
+                    display: block;
+                    overflow-wrap: anywhere;
+                    word-break: break-word;
+                }
+                #chalMeso .mTable td::before { float: left; margin-right: 0.6em; }
+                /* 결론(마지막 셀): 라벨을 윗줄에 두고 문장을 아래에 좌측 정렬로 전부 표시 */
+                #chalMeso .mTable td:last-child { text-align: left; }
+                #chalMeso .mTable td:last-child::before { display: block; float: none; margin-bottom: 0.25em; }
+            }
+        </style>
+        <header class="local-header" style="text-align: center; position: relative;">
+            <h2 class="accordion-header" style="cursor: pointer; display: inline-block;">챌섭메소수입효율 계산기 <span class="accordion-icon fa fa-chevron-down"></span></h2>
+
+            <div class="capture-hide" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);">
+                <img src="{{ site.baseurl }}/images/share.png" alt="이미지 공유" style="width: 24px; height: 24px; cursor: pointer;" onclick="shareAsImage('#captureArea', '메산기_챌섭메소수입', '챌섭메소수입 계산결과')" title="이미지 파일 공유/복사">
+            </div>
+
+            <div class="accordion-content" style="display: none; text-align: left; margin-top: 10px;">
+                <p>
+                    챌린저스 서버(챌섭)는 메소 수요가 많아 라운지 메소 시세가 본섭보다 비싼 경우가 많습니다.
+                    하지만 <strong>메포는 전 서버 공용</strong>이고 <strong>메소마켓 가격은 서버군 단위로 공유</strong>되므로,
+                    본섭 라운지에서 <strong>싼 메소를 사서 메소마켓으로 메포 → 챌섭 메소</strong>로 바꾸는 '수입'이 가능합니다.
+                    아래에 일반섭·루디섭의 메소·메포 가격을 입력하면, 4가지 수입 경로별로
+                    <strong>챌섭 메소가격이 얼마 이상일 때 수입이 이득</strong>인지(손익분기)를 알려드립니다.<br>
+                     <strong>루디섭</strong>은 <strong>에오스 · 헬리오스</strong> 서버를 뜻합니다.
+                    메소마켓 가격은 <strong>일반섭 ↔ 일반챌섭(챌1·2·3)</strong>, <strong>루디섭 ↔ 루디챌섭(챌4)</strong>끼리 공유됩니다.
+                    <br>메포가격은 각 서버의 <strong>메소마켓 시세</strong>(1억 메소를 사는 데 필요한 메포 기준)를 입력해 주세요.
+                </p>
+                <hr style="margin: 1.5em 0;">
+            </div>
+        </header>
+
+        <div style="background: rgba(245, 166, 35, 0.08); border: 1px dashed #f5a623; border-radius: 8px; padding: 0.8em 1em; margin-bottom: 1.5em; font-size: 0.9em; line-height: 1.6;">
+            <i class="fas fa-info-circle" style="color: #f5a623;"></i>
+            <a href="{{ site.baseurl }}/pages/mesoMarket.html" style="color: #e67e22; font-weight: bold; text-decoration: underline;">메소와 메포 구매</a> 메뉴에서 <strong>라운지 직거래</strong>가 가장 저렴한 경우, 해당 기능을 이용해주세요.
+            <br><strong>루디섭</strong>은 <strong>에오스 · 헬리오스</strong> 서버를 뜻합니다.
+        </div>
+
+        <!-- 입력 4종 -->
+        <div class="inputDiv">
+            <div class="inputClass">
+                <label for="genMeso">일반섭 메소가격</label>
+                <input type="text" class="txt-input" name="genMeso" id="genMeso"
+                oninput="onlyNumberWithComma(this);" placeholder="일반섭 1억당 라운지 메소가"/>
+            </div>
+            <div class="inputClass">
+                <label for="genMepo">일반섭 메포가격</label>
+                <input type="text" class="txt-input" name="genMepo" id="genMepo"
+                oninput="onlyNumberWithComma(this);" placeholder="일반섭 메소마켓 시세"/>
+            </div>
+        </div>
+        <div class="inputDiv">
+            <div class="inputClass">
+                <label for="rudiMeso">루디섭 메소가격</label>
+                <input type="text" class="txt-input" name="rudiMeso" id="rudiMeso"
+                oninput="onlyNumberWithComma(this);" placeholder="루디섭 1억당 라운지 메소가"/>
+            </div>
+            <div class="inputClass">
+                <label for="rudiMepo">루디섭 메포가격</label>
+                <input type="text" class="txt-input" name="rudiMepo" id="rudiMepo"
+                oninput="onlyNumberWithComma(this);" placeholder="루디섭 메소마켓 시세"/>
+            </div>
+        </div>
+
+        <div id="captureArea" style="background: var(--capture-bg, #fff); padding: 20px; border-radius: 12px; border: 1px solid #eee; margin-top: 1em;">
+            <style>
+                body.dark-mode #captureArea { --capture-bg: #1e1e1e; }
+            </style>
+
+            <div class="flip-scroll">
+                <table class="mTable">
+                    <colgroup>
+                        <col width="18%" />
+                        <col width="18%" />
+                        <col width="64%" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">수출</th>
+                            <th scope="col">수입</th>
+                            <th scope="col">결론</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="수출">일반섭</td>
+                            <td data-label="수입">일반챌섭</td>
+                            <td data-label="결론"><span id="chalRow1"></span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="수출">일반섭</td>
+                            <td data-label="수입">루디챌섭</td>
+                            <td data-label="결론"><span id="chalRow2"></span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="수출">루디섭</td>
+                            <td data-label="수입">일반챌섭</td>
+                            <td data-label="결론"><span id="chalRow3"></span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="수출">루디섭</td>
+                            <td data-label="수입">루디챌섭</td>
+                            <td data-label="결론"><span id="chalRow4"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="font-size: 0.78em; color: #999; margin-top: 0.8em;">
+                * 수행방법 : 본섭 라운지 메소구매 -> 메소마켓으로 메포구매 -> 챌섭 메소마켓에서 메포를 메소로 전환
+            </p>
+
+            <div class="capture-watermark" style="text-align: right; margin-top: 15px; font-size: 11px; color: #bbb; font-weight: bold;">메산기 | mesangi.com</div>
+        </div>
+
+        <h4 class="accordion-header" style="cursor: pointer; margin-top: 1.5em; margin-bottom: 0.5em;">계산 방식 상세 <span class="accordion-icon fa fa-chevron-down"></span></h4>
+        <div class="accordion-content" style="display: none;">
+            <div class="flip-scroll">
+                <table class="simpleTable">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>설명</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>루디섭</td>
+                            <td>에오스 · 헬리오스 서버를 묶어 부르는 표현입니다. 메소마켓 가격은 루디섭과 루디챌섭(챌4)이 공유합니다.</td>
+                        </tr>
+                        <tr>
+                            <td>일반섭</td>
+                            <td>루디섭과 챌섭을 제외한 모든 서버를 뜻하며, 메소마켓 가격은 일반섭과 일반챌섭(챌1,2,3)이 공유합니다.</td>
+                        </tr>
+                        <tr>
+                            <td>수입 원리</td>
+                            <td>본섭 라운지에서 산 싼 메소를 메소마켓에서 메포로 바꾸고, 그 메포를 챌섭 메소마켓에서 다시 메소로 전환합니다.</td>
+                        </tr>
+                        <tr>
+                            <td>교차 수출 (일반↔루디)</td>
+                            <td>출발과 목적지의 서버군이 다르면 목적지 메소마켓 가격에 따라 왕복 환율에서 손익이 발생합니다. 목적지 메소가 비쌀수록 손익분기 시세가 높아져 수입이 불리해집니다.</td>
+                        </tr>
+                        <tr>
+                            <td>손익분기 공식</td>
+                            <td>출발 메소가격 × (목적지 메포가격 ÷ 출발 메포가격) ÷ (1 − 메소마켓 수수료). 챌섭 라운지 시세가 이 값 이상이면 수입이, 미만이면 직접 구매가 이득입니다.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SEO 및 콘텐츠 보강 가이드 -->
+        <div style="text-align: left; margin-top: 3em; padding: 2em; background: #fdfdfd; border: 1px solid #eee; border-radius: 12px; line-height: 1.8;">
+            <h3 style="color: #333; border-bottom: 2px solid #f5a623; padding-bottom: 0.5em; margin-bottom: 1em;">챌섭 메소, 직접 사는 게 나을까 수입이 나을까?</h3>
+
+            <p style="margin-bottom: 1.5em; color: #555;">
+                챌린저스 서버는 시즌 특성상 짧은 기간에 많은 유저가 몰려 메소 수요가 높습니다. 그래서 같은 1억 메소라도 챌섭 라운지 시세가 본섭보다 비싼 경우가 많습니다. 하지만 메이플포인트(메포)는 서버와 무관하게 공유되고, 메소마켓 가격은 서버군 단위로 묶여 있기 때문에, 본섭에서 싸게 산 메소를 메소마켓을 통해 챌섭으로 '수입'하는 차익거래가 가능합니다.
+            </p>
+
+            <h4 style="color: #444; margin-bottom: 0.5em;">1. 서버군 개념 (일반섭 · 루디섭)</h4>
+            <p style="margin-bottom: 1.5em; color: #666; font-size: 0.95em;">
+                여기서 <strong>루디섭</strong>은 <strong>에오스와 헬리오스</strong> 서버를 함께 부르는 말입니다. 메소마켓 가격은 <strong>일반섭과 일반챌섭(챌1·2·3)</strong>이 한 그룹, <strong>루디섭과 루디챌섭(챌4)</strong>이 또 한 그룹으로 공유됩니다. 같은 그룹 안에서는 메소마켓을 통한 메소↔메포 왕복이 1:1이라, 본섭의 싼 라운지 메소를 그대로 챌섭 메소로 바꿀 수 있습니다.
+            </p>
+
+            <h4 style="color: #444; margin-bottom: 0.5em;">2. 교차 수출과 환율</h4>
+            <p style="margin-bottom: 1.5em; color: #666; font-size: 0.95em;">
+                일반섭에서 루디챌섭으로, 또는 루디섭에서 일반챌섭으로 보내는 '교차 수출'은 출발과 목적지의 메소마켓 그룹이 다릅니다. 이때는 목적지 메소마켓 가격에 비례해 왕복 환율에서 손익이 생기므로, 네 서버의 가격을 모두 입력하면 정확한 손익분기를 확인할 수 있습니다.
+            </p>
+
+            <h4 style="color: #444; margin-bottom: 0.5em;">3. 사용 순서</h4>
+            <ol style="margin-bottom: 1em; padding-left: 1.5em; color: #666; font-size: 0.95em;">
+                <li>일반섭 메소가격·메포가격, 루디섭 메소가격·메포가격을 입력합니다. (필요한 조합만 입력해도 해당 행이 계산됩니다.)</li>
+                <li>표에서 각 수입 경로별 손익분기 챌섭 메소 시세를 확인합니다.</li>
+                <li>실제 챌섭 라운지 시세가 손익분기보다 높으면 수입, 낮으면 챌섭 직접 구매를 선택합니다.</li>
+            </ol>
+
+            <p style="font-size: 0.85em; color: #999; margin-top: 2em;">
+                * 메소마켓 수수료는 사이트 기존 계산식 기준(1%)으로 반영되며, 실제 수수료 정책과 다를 수 있습니다. 유저 간 거래 시 사기에 유의하시고, 결과는 참고용으로 활용해 주세요.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 이미지 공유 라이브러리 -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.0/kakao.min.js" crossorigin="anonymous"></script>
