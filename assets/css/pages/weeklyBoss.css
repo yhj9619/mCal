@@ -53,33 +53,40 @@
 .boss-row > span { text-align: center; }
 
 /* 컬럼별 너비 (데스크탑) */
-.boss-name { 
-    width: 20%; 
-    padding-left: 1em; 
-    font-weight: 600; 
-    text-align: left !important; 
+.boss-name {
+    width: 23%;
+    padding-left: 0.5em;
+    font-weight: 600;
+    text-align: left !important;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .boss-row.header .boss-name {
     display: block;
+    padding-left: 1em;
 }
 
+/* 보스 이미지: 공식 가로형 일러스트(약 1.4:1) 썸네일 */
 .boss-icon {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    border-radius: 4px;
+    flex: 0 0 auto;
+    width: 72px;
+    height: 51px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 6px;
     background: #f8f8f8;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
 }
+
+.boss-name-text { line-height: 1.3; }
 
 .boss-difficulty { width: 15%; }
-.party-size-per-boss { width: 10%; }
+.party-size-per-boss { width: 9%; }
 .crystal-price { width: 15%; text-align: right !important; padding-right: 1em; font-weight: 600; color: #2e7d32; }
-.clear-time-per-boss { width: 12%; }
-.actual-clear-time { width: 13%; }
+.clear-time-per-boss { width: 11%; }
+.actual-clear-time { width: 12%; }
 .hourly-rate-won { width: 15%; text-align: right !important; padding-right: 1em; font-weight: bold; color: #c62828; }
 
 /* 캐릭터 관리 탭 */
@@ -279,42 +286,32 @@ body.dark-mode #total-weekly-hourly-wage, body.dark-mode #account-hourly-wage {
         transition: all 0.2s ease;
     }
 
-    /* 보스 배경 이미지 가상 요소 (카드 전체 꽉 차게) */
-    .boss-row::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: var(--boss-bg);
-        background-size: cover; /* 비율 유지하며 꽉 채움 */
-        background-repeat: no-repeat;
-        background-position: center; /* 중앙 배치 */
-        opacity: 0.07; /* 크기가 커진 만큼 더 은은하게 조정 */
-        z-index: 0;
-        pointer-events: none;
-    }
-
-    /* 내부 콘텐츠가 배경 위로 오도록 설정 */
-    .boss-row > span {
-        position: relative;
-        z-index: 1;
-    }
-
     .boss-row.selected {
         background-color: #fffbeb;
         border: 2px solid #f5a207; /* 선택 시 테두리 강조 */
         box-shadow: 0 4px 12px rgba(245, 162, 7, 0.15);
     }
 
-    .boss-row.selected::before {
-        opacity: 0.2; /* 선택된 보스는 이미지를 조금 더 진하게 */
-    }
-
-    .boss-name { 
+    /* 카드 상단: 보스 일러스트 배너 + 이름 */
+    .boss-name {
         width: 100%; font-size: 1.1em; margin-bottom: 0.8em; padding-left: 0;
         border-bottom: 2px solid #f5a623; padding-bottom: 0.4em; color: #333;
+        flex-direction: column; align-items: stretch; gap: 0.6em;
+    }
+
+    .boss-icon {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-position: center 25%;
+        border-radius: 8px;
+        filter: saturate(0.85) brightness(0.92);
+        transition: filter 0.2s ease;
+    }
+
+    /* 선택된 보스는 일러스트를 원래 색으로 */
+    .boss-row.selected .boss-icon {
+        filter: none;
     }
 
     .boss-difficulty, .party-size-per-boss, .crystal-price, 
@@ -445,17 +442,9 @@ body.dark-mode .char-tab.active .delete-char-btn {
         background-image: none; /* 기존 배경 방식 제거 */
     }
 
-    body.dark-mode .boss-row::before {
-        opacity: 0.15; /* 다크모드에서 이미지 가시성 약간 증가 */
-    }
-
     body.dark-mode .boss-row.selected {
         background-color: #2d2a1e;
         border-color: #f5a207;
-    }
-
-    body.dark-mode .boss-row.selected::before {
-        opacity: 0.25;
     }
     
     body.dark-mode .boss-name {
@@ -480,4 +469,19 @@ body.dark-mode .char-tab.active .delete-char-btn {
     body.dark-mode .hourly-rate-won {
         border-bottom-color: #333;
     }
+}
+
+/* 결정석 가격 기준일 (보스 목록 위) */
+.boss-price-updated {
+    text-align: right;
+    font-size: 0.85em;
+    color: #888;
+    margin: 0 0 0.6em 0;
+}
+.boss-price-updated strong { color: #555; }
+body.dark-mode .boss-price-updated { color: #999; }
+body.dark-mode .boss-price-updated strong { color: #ddd; }
+
+@media screen and (max-width: 960px) {
+    .boss-price-updated { text-align: left; }
 }

@@ -1,21 +1,36 @@
 // 주간보스 시급계산기 - 다중 캐릭터 지원 버전 (오류 수정 및 최적화)
+
+// ★ 결정석 가격이 바뀌면 아래 날짜(마지막 결정석 패치일)도 함께 수정하세요. (보스 목록 위에 표시됨)
+//   note를 채우면 날짜 옆에 괄호로 표시됩니다.
+const BOSS_PRICE_INFO = {
+    date: "2026.09.17",
+    note: ""
+};
+
 let bossData = [
-    { name: "스우", difficulties: { "노멀": 16700000, "하드": 51500000, "익스트림": 574000000 }, maxPartySize: 2, image: "/images/boss/스우.png" },
-    { name: "데미안", difficulties: { "노멀": 17500000, "하드": 48900000 }, image: "/images/boss/데미안.png" },
-    { name: "가디언 엔젤 슬라임", difficulties: { "노멀": 25500000, "카오스": 75100000 }, image: "/images/boss/가디언엔젤슬라임.png" },
-    { name: "루시드", difficulties: { "이지": 29800000, "노멀": 35600000, "하드": 62900000 }, image: "/images/boss/루시드.png" },
-    { name: "윌", difficulties: { "이지": 32300000, "노멀": 41100000, "하드": 77100000 }, image: "/images/boss/윌.png" },
-    { name: "더스크", difficulties: { "노멀": 44000000, "카오스": 69800000 }, image: "/images/boss/더스크.png" },
-    { name: "듄켈", difficulties: { "노멀": 47500000, "하드": 94400000 }, image: "/images/boss/듄켈.png" },
-    { name: "진 힐라", difficulties: { "노멀": 71200000, "하드": 106000000 }, image: "/images/boss/진힐라.png" },
-    { name: "선택받은 세렌", difficulties: { "노멀": 239000000, "하드": 356000000, "익스트림": 2835000000 }, image: "/images/boss/세렌.png" },
-    { name: "감시자 칼로스", difficulties: { "이지": 280000000, "노멀": 505000000, "카오스": 1273000000, "익스트림": 4104000000 }, image: "/images/boss/칼로스.png" },
-    { name: "최초의 대적자", difficulties: { "이지": 308000000, "노멀": 560000000, "하드": 1435000000, "익스트림": 4712000000 }, maxPartySize: 3, image: "/images/boss/최초의대적자.png" },
-    { name: "카링", difficulties: { "이지": 377000000, "노멀": 678000000, "하드": 1739000000, "익스트림": 5387000000 }, image: "/images/boss/카링.png" },
-    { name: "찬란한 흉성", difficulties: { "노멀": 625000000, "하드": 2678000000 }, maxPartySize: 3, image: "/images/boss/찬란한흉성.png" },
-    { name: "림보", difficulties: { "노멀": 1026000000, "하드": 2385000000 }, maxPartySize: 3, image: "/images/boss/림보.png" },
-    { name: "발드릭스", difficulties: { "노멀": 1368000000, "하드": 3078000000 }, maxPartySize: 3, image: "/images/boss/발드릭스.png" },
-    { name: "유피테르", difficulties: { "노멀": 1615000000, "하드": 4845000000 }, maxPartySize: 3, image: "/images/boss/유피테르.png" }
+    { name: "스우", difficulties: { "노멀": 8350000, "하드": 48900000, "익스트림": 545000000 }, maxPartySize: 2, image: "/images/boss_v2/스우.jpg" },
+    { name: "데미안", difficulties: { "노멀": 8750000, "하드": 46400000 }, image: "/images/boss_v2/데미안.jpg" },
+    { name: "가디언 엔젤 슬라임", difficulties: { "노멀": 12700000, "카오스": 71300000 }, image: "/images/boss_v2/가디언엔젤슬라임.jpg" },
+    { name: "루시드", difficulties: { "이지": 14900000, "노멀": 17800000, "하드": 59700000 }, image: "/images/boss_v2/루시드.jpg" },
+    { name: "윌", difficulties: { "이지": 16100000, "노멀": 20500000, "하드": 73200000 }, image: "/images/boss_v2/윌.jpg" },
+    { name: "더스크", difficulties: { "노멀": 22000000, "카오스": 66300000 }, image: "/images/boss_v2/더스크.jpg" },
+    { name: "듄켈", difficulties: { "노멀": 23700000, "하드": 89600000 }, image: "/images/boss_v2/듄켈.jpg" },
+    { name: "진 힐라", difficulties: { "노멀": 67600000, "하드": 100000000 }, image: "/images/boss_v2/진힐라.jpg" },
+    { name: "선택받은 세렌", difficulties: { "노멀": 167000000, "하드": 302000000, "익스트림": 1840000000 }, image: "/images/boss_v2/세렌.jpg" },
+    { name: "감시자 칼로스", difficulties: { "이지": 238000000, "노멀": 479000000, "카오스": 1230000000, "익스트림": 4104000000 }, image: "/images/boss_v2/칼로스.jpg" },
+    { name: "최초의 대적자", difficulties: { "이지": 261000000, "노멀": 532000000, "하드": 1390000000, "익스트림": 4712000000 }, maxPartySize: 3, image: "/images/boss_v2/최초의대적자.jpg" },
+    { name: "카링", difficulties: { "이지": 320000000, "노멀": 593000000, "하드": 1560000000, "익스트림": 5387000000 }, image: "/images/boss_v2/카링.jpg" },
+    { name: "찬란한 흉성", difficulties: { "노멀": 576000000, "하드": 2678000000 }, maxPartySize: 3, image: "/images/boss_v2/찬란한흉성.jpg" },
+    { name: "벨로나", difficulties: { "이지": 396000000, "노멀": 824000000, "하드": 2950000000 }, maxPartySize: 3, image: "/images/boss_v2/벨로나.jpg" },
+    { name: "림보", difficulties: { "노멀": 995000000, "하드": 2385000000, "익스트림": 7500000000 }, maxPartySize: 3, image: "/images/boss_v2/림보.jpg" },
+    { name: "발드릭스", difficulties: { "노멀": 1320000000, "하드": 3078000000, "익스트림": 9600000000 }, maxPartySize: 3, image: "/images/boss_v2/발드릭스.jpg" },
+    { name: "유피테르", difficulties: { "노멀": 1560000000, "하드": 4845000000 }, maxPartySize: 3, image: "/images/boss_v2/유피테르.jpg" }
+];
+
+// bossOrder가 없는 기존 저장 데이터의 보스 순서 (벨로나 추가 이전)
+const LEGACY_BOSS_ORDER = [
+    "스우", "데미안", "가디언 엔젤 슬라임", "루시드", "윌", "더스크", "듄켈", "진 힐라",
+    "선택받은 세렌", "감시자 칼로스", "최초의 대적자", "카링", "찬란한 흉성", "림보", "발드릭스", "유피테르"
 ];
 
 let mCalData = {
@@ -23,7 +38,14 @@ let mCalData = {
     activeIndex: 0
 };
 
+// 결정석 가격 기준일 표시
+function renderPriceInfo() {
+    $('#boss-price-date').text(BOSS_PRICE_INFO.date);
+    $('#boss-price-note').text(BOSS_PRICE_INFO.note ? `(${BOSS_PRICE_INFO.note})` : '');
+}
+
 function run_page_calculations() {
+    renderPriceInfo();
     loadData();
     renderTabs();
     renderBossList();
@@ -32,14 +54,83 @@ function run_page_calculations() {
 
 function loadData() {
     const saved = localStorage.getItem('mCal_weeklyBoss_v2');
-    if (saved) {
-        mCalData = JSON.parse(saved);
+    let parsed = null;
+    try {
+        parsed = saved ? JSON.parse(saved) : null;
+    } catch (e) {
+        parsed = null;
+    }
+
+    if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
+        mCalData = parsed;
+        if (normalizeData()) {
+            localStorage.setItem('mCal_weeklyBoss_v2', JSON.stringify(mCalData));
+        }
     } else {
+        mCalData = { characters: [], activeIndex: 0, bossOrder: bossData.map(b => b.name) };
         addNewCharacter(false);
     }
 }
 
-function saveData() {
+// 보스 기본 설정값
+function defaultBossConfig(boss) {
+    return {
+        difficulty: Object.keys(boss.difficulties).reverse()[0],
+        partySize: 1,
+        actualTime: 30
+    };
+}
+
+// 저장된 설정이 현재 보스 데이터와 맞지 않으면 보정 (없어진 난이도, 인원 초과 등)
+function sanitizeBossConfig(boss, config) {
+    const fixed = Object.assign(defaultBossConfig(boss), config || {});
+    if (!(fixed.difficulty in boss.difficulties)) {
+        fixed.difficulty = defaultBossConfig(boss).difficulty;
+    }
+    const maxParty = boss.maxPartySize || 6;
+    fixed.partySize = Math.min(Math.max(parseInt(fixed.partySize) || 1, 1), maxParty);
+    fixed.actualTime = parseInt(fixed.actualTime);
+    if (isNaN(fixed.actualTime) || fixed.actualTime < 0) fixed.actualTime = 30;
+    return fixed;
+}
+
+// 저장 데이터는 보스를 인덱스로 기억하므로, 보스 목록이 바뀌면 이름 기준으로 인덱스를 다시 매핑
+// 반환값: 데이터가 변경되었는지 여부
+function normalizeData() {
+    const currentOrder = bossData.map(b => b.name);
+    const savedOrder = Array.isArray(mCalData.bossOrder) ? mCalData.bossOrder : LEGACY_BOSS_ORDER;
+    const before = JSON.stringify(mCalData);
+
+    mCalData.characters.forEach(char => {
+        const oldConfigs = char.bossConfigs || {};
+        const oldSelected = Array.isArray(char.selectedBosses) ? char.selectedBosses : [];
+        const newConfigs = {};
+        const newSelected = [];
+
+        // 선택 순서는 유지하면서 새 인덱스로 변환
+        oldSelected.forEach(oldIdx => {
+            const newIdx = currentOrder.indexOf(savedOrder[oldIdx]);
+            if (newIdx > -1 && !newSelected.includes(newIdx)) newSelected.push(newIdx);
+        });
+
+        bossData.forEach((boss, newIdx) => {
+            const oldIdx = savedOrder.indexOf(boss.name);
+            newConfigs[newIdx] = sanitizeBossConfig(boss, oldIdx > -1 ? oldConfigs[oldIdx] : null);
+        });
+
+        char.bossConfigs = newConfigs;
+        char.selectedBosses = newSelected.slice(0, 12);
+        if (typeof char.nickname !== 'string') char.nickname = "캐릭터";
+    });
+
+    mCalData.bossOrder = currentOrder;
+    const active = parseInt(mCalData.activeIndex) || 0;
+    mCalData.activeIndex = Math.min(Math.max(active, 0), mCalData.characters.length - 1);
+
+    return JSON.stringify(mCalData) !== before;
+}
+
+function saveBossData() {
     localStorage.setItem('mCal_weeklyBoss_v2', JSON.stringify(mCalData));
     updateUI();
 }
@@ -52,18 +143,14 @@ function addNewCharacter(shouldSave = true) {
     };
     
     bossData.forEach((boss, idx) => {
-        newChar.bossConfigs[idx] = {
-            difficulty: Object.keys(boss.difficulties).reverse()[0],
-            partySize: 1,
-            actualTime: 30
-        };
+        newChar.bossConfigs[idx] = defaultBossConfig(boss);
     });
 
     mCalData.characters.push(newChar);
     mCalData.activeIndex = mCalData.characters.length - 1;
     
     if (shouldSave) {
-        saveData();
+        saveBossData();
         renderTabs();
         renderBossList();
     }
@@ -80,7 +167,7 @@ function deleteCharacter(index, event) {
         if (mCalData.activeIndex >= mCalData.characters.length) {
             mCalData.activeIndex = mCalData.characters.length - 1;
         }
-        saveData();
+        saveBossData();
         renderTabs();
         renderBossList();
     }
@@ -88,7 +175,7 @@ function deleteCharacter(index, event) {
 
 function switchCharacter(index) {
     mCalData.activeIndex = index;
-    saveData();
+    saveBossData();
     renderTabs();
     renderBossList();
     updateUI(); // 행 내부 수치를 즉시 다시 계산하여 채움
@@ -96,7 +183,7 @@ function switchCharacter(index) {
 
 function updateNickname(val) {
     mCalData.characters[mCalData.activeIndex].nickname = val;
-    saveData();
+    saveBossData();
     renderTabs();
 }
 
@@ -138,11 +225,15 @@ function renderBossList() {
             partyOptions += `<option value="${i}" ${config.partySize == i ? 'selected' : ''}>${i}인</option>`;
         }
 
+        // 이미지: 160px 썸네일(_s.jpg, 데스크탑) / 720px 배너(.jpg, 모바일 카드) 중 화면에 맞는 것만 로드
+        const thumbImage = boss.image.replace(/\.jpg$/, '_s.jpg');
+
         let bossRow = `
-            <div class="boss-row ${isSelected ? 'selected' : ''}" data-boss-index="${index}" style="--boss-bg: url('${boss.image}')">
+            <div class="boss-row ${isSelected ? 'selected' : ''}" data-boss-index="${index}">
                 <span class="boss-name">
-                    <img src="${boss.image}" class="boss-icon" alt="${boss.name}" onerror="this.style.display='none'">
-                    ${boss.name}
+                    <img src="${thumbImage}" srcset="${thumbImage} 160w, ${boss.image} 720w" sizes="(max-width: 960px) 100vw, 72px"
+                        class="boss-icon" alt="${boss.name}" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                    <span class="boss-name-text">${boss.name}</span>
                 </span>
                 <span class="boss-difficulty">
                     <select onchange="updateBossConfig(${index}, 'difficulty', this.value)">${difficultyOptions}</select>
@@ -179,7 +270,7 @@ function renderBossList() {
             currentChar.selectedBosses.push(idx);
             $(this).addClass('selected');
         }
-        saveData(); // saveData 내부에서 updateUI 호출함
+        saveBossData(); // saveBossData 내부에서 updateUI 호출함
     });
 }
 
@@ -189,7 +280,7 @@ function updateBossConfig(bossIdx, key, val) {
         val = parseInt(val) || 0;
     }
     currentChar.bossConfigs[bossIdx][key] = val;
-    saveData();
+    saveBossData();
 }
 
 function updateUI() {
