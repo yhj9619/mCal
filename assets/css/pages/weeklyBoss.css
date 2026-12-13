@@ -485,3 +485,4 @@ body.dark-mode .boss-price-updated strong { color: #ddd; }
 @media screen and (max-width: 960px) {
     .boss-price-updated { text-align: left; }
 }
+.boss-price-sep { margin: 0 0.4em; }

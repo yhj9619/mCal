@@ -122,10 +122,13 @@ stylesheets:
             <div class="capture-watermark">메산기 | mesangi.com</div>
         </div>
 
-        <!-- 결정석 가격 기준일 (weeklyBoss.js의 BOSS_PRICE_INFO에서 채움) -->
+        <!-- 결정석 가격 기준일 · 최저시급 (weeklyBoss.js의 BOSS_PRICE_INFO, MINIMUM_WAGE_BY_YEAR에서 채움) -->
         <div class="boss-price-updated">
             결정석 가격 기준일: <strong id="boss-price-date"></strong>
             <span id="boss-price-note"></span>
+            <span class="boss-price-sep">·</span>
+            최저시급: <strong id="minimum-wage"></strong>
+            <span id="minimum-wage-year"></span>
         </div>
 
         <!-- 테이블 헤더 -->
@@ -175,7 +178,7 @@ stylesheets:
                         </tr>
                         <tr>
                             <td><strong>최저시급컷(분)</strong></td>
-                            <td>표기된 시간 이내에 클리어해야 최저시급보다 이득입니다.</td>
+                            <td>표기된 시간 이내에 클리어해야 최저시급보다 이득입니다. (보스 목록 위에 표시된 올해 최저시급 기준)</td>
                         </tr>
                         <tr>
                             <td><strong>클리어타임(분)</strong></td>

@@ -66,11 +66,6 @@ $(document).ready(function() {
 
     // 사이드바 상태 초기화
     initSidebar();
-
-    // 카카오 SDK 초기화
-    if (typeof Kakao !== 'undefined' && !Kakao.isInitialized()) {
-        Kakao.init('8ce74d1540029fb70e61e998bf098017'); 
-    }
 });
 
 // 사이드바 토글 함수
@@ -217,26 +212,17 @@ function dataLoad(){
     if (vDiscountRate && $("#discountRate").length > 0) $('#discountRate').val(vDiscountRate);
     if (vAuctionCharge && $('input[name="auctionCharge"]').length > 0) $('#'+vAuctionCharge+"per").prop("checked", true);
     
-    // 페이지별 로드 (필요한 것들 위주)
-    if ($('#juhwaVal').length > 0) $('#juhwaVal').val(getLocal('juhwaVal'));
-    if ($('#juhwaCnt').length > 0) $('#juhwaCnt').val(getLocal('juhwaCnt'));
-    if ($('#pcFee').length > 0) $('#pcFee').val(getLocal('pcFee'));
-    if ($('#pcHH').length > 0) $('#pcHH').val(getLocal('pcHH'));
-    if ($('#pcMM').length > 0) $('#pcMM').val(getLocal('pcMM'));
-    if ($('#piecePrice').length > 0) $('#piecePrice').val(getLocal('piecePrice'));
-    if ($('#pastMeso').length > 0) $('#pastMeso').val(getLocal('pastMeso'));
-    if ($('#itemMesoVal').length > 0) $('#itemMesoVal').val(getLocal('itemMesoVal'));
-    if ($('#juHeunPrice').length > 0) $('#juHeunPrice').val(getLocal('juHeunPrice'));
-    if ($('#saleMeso').length > 0) $('#saleMeso').val(getLocal('saleMeso'));
-    if ($('#dajoPrice').length > 0) $('#dajoPrice').val(getLocal('dajoPrice'));
-    if ($('#memberCnt').length > 0) $('#memberCnt').val(getLocal('memberCnt'));
-    if ($('#buyMesoPrice').length > 0) $('#buyMesoPrice').val(getLocal('buyMesoPrice'));
-    if ($('#buyMesoAmt').length > 0) $('#buyMesoAmt').val(getLocal('buyMesoAmt'));
-    if ($('#buyMesoWon').length > 0) $('#buyMesoWon').val(getLocal('buyMesoWon'));
-    if ($('#genMeso').length > 0) $('#genMeso').val(getLocal('genMeso'));
-    if ($('#genMepo').length > 0) $('#genMepo').val(getLocal('genMepo'));
-    if ($('#rudiMeso').length > 0) $('#rudiMeso').val(getLocal('rudiMeso'));
-    if ($('#rudiMepo').length > 0) $('#rudiMepo').val(getLocal('rudiMepo'));
+    // 페이지별 로드: 저장된 값이 있을 때만 채움
+    // (값이 없을 때 덮어쓰면 firstValSetting()이 넣은 기본값이 지워져 첫 방문 시 빈칸이 됨)
+    var pageKeys = [
+        'juhwaVal', 'juhwaCnt', 'pcFee', 'pcHH', 'pcMM', 'piecePrice', 'pastMeso',
+        'itemMesoVal', 'juHeunPrice', 'saleMeso', 'dajoPrice', 'memberCnt',
+        'buyMesoPrice', 'buyMesoAmt', 'buyMesoWon', 'genMeso', 'genMepo', 'rudiMeso', 'rudiMepo'
+    ];
+    pageKeys.forEach(function(key) {
+        var val = getLocal(key);
+        if (val && $('#' + key).length > 0) $('#' + key).val(val);
+    });
 }
 
 // 데이터 저장

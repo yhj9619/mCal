@@ -7,6 +7,20 @@ const BOSS_PRICE_INFO = {
     note: ""
 };
 
+// ★ 연도별 최저시급(원). 매년 7~8월 다음 해 금액이 확정되면 한 줄 추가하세요.
+//   현재 날짜의 연도에 맞는 값을 자동으로 사용합니다. (해당 연도가 없으면 가장 최근 연도 값)
+const MINIMUM_WAGE_BY_YEAR = {
+    2026: 10320,
+    2027: 10700
+};
+
+function getMinimumWage(date = new Date()) {
+    const year = date.getFullYear();
+    const years = Object.keys(MINIMUM_WAGE_BY_YEAR).map(Number).sort((a, b) => a - b);
+    const applied = years.filter(y => y <= year).pop() || years[0];
+    return { year: applied, wage: MINIMUM_WAGE_BY_YEAR[applied] };
+}
+
 let bossData = [
     { name: "스우", difficulties: { "노멀": 8350000, "하드": 48900000, "익스트림": 545000000 }, maxPartySize: 2, image: "/images/boss_v2/스우.jpg" },
     { name: "데미안", difficulties: { "노멀": 8750000, "하드": 46400000 }, image: "/images/boss_v2/데미안.jpg" },
@@ -38,10 +52,13 @@ let mCalData = {
     activeIndex: 0
 };
 
-// 결정석 가격 기준일 표시
+// 결정석 가격 기준일 · 적용 중인 최저시급 표시
 function renderPriceInfo() {
     $('#boss-price-date').text(BOSS_PRICE_INFO.date);
     $('#boss-price-note').text(BOSS_PRICE_INFO.note ? `(${BOSS_PRICE_INFO.note})` : '');
+    const minWage = getMinimumWage();
+    $('#minimum-wage').text(`${minWage.wage.toLocaleString()}원`);
+    $('#minimum-wage-year').text(`(${minWage.year}년)`);
 }
 
 function run_page_calculations() {
@@ -289,7 +306,7 @@ function updateUI() {
     const currentMepo = typeof vPresentMepo !== 'undefined' ? Number(String(vPresentMepo).replace(/,/g, '')) : 0;
     const oneHunMilValue = typeof oneHunMil !== 'undefined' ? oneHunMil : 100000000;
 
-    const MINIMUM_WAGE_PER_HOUR = 10320;
+    const MINIMUM_WAGE_PER_HOUR = getMinimumWage().wage;
     const MINIMUM_WAGE_PER_MINUTE = MINIMUM_WAGE_PER_HOUR / 60;
     
     let accountTotalMeso = 0;

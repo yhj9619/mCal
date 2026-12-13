@@ -43,12 +43,6 @@ layout: null
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mesangi.com/pages/juhwa.html</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mesangi.com/pages/mesoToWon.html</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
     <changefreq>weekly</changefreq>
